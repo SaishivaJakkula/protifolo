@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sai Shiva Jakkula — Portfolio</title>
+<meta name="description" content="Sai Shiva Jakkula - Aspiring Data Analyst & Python Developer. Resume & Portfolio.">
+<!--
+  Advanced single-file portfolio
+  - Theme: White + Purple (dynamic)
+  - Image: place saishiva.png in same folder as this HTML
+  - Responsive, animated, and polished
+-->
+
+<style>
+/* =========================
+   VARIABLES & RESET
+   ========================= */
+:root{
+  --bg-white: #ffffff;
+  --bg-ivory: #fbfbff;
+  --panel: rgba(255,255,255,0.85);
+  --muted: #6b6f85;
+  --purple-1: #6b21a8; /* deep */
+  --purple-2: #8b5cf6; /* mid */
+  --purple-3: #c084fc; /* light */
+  --accent: linear-gradient(90deg, var(--purple-2), var(--purple-3));
+  --glass-border: rgba(107,111,133,0.06);
+  --glow: 0 12px 40px rgba(139,92,246,0.12);
+  --maxw: 1200px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --text-dark: #0b1020;
+  --accent-shadow: 0 12px 30px rgba(139,92,246,0.12);
+  --ease: cubic-bezier(.22,.9,.32,1);
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text-dark);
+  background:
+    radial-gradient(1000px 600px at 10% 10%, rgba(139,92,246,0.06), transparent 8%),
+    linear-gradient(180deg, var(--bg-ivory), #f6f7fb 120%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  overflow-x:hidden;
+}
+
+/* Links */
+a{color:inherit}
+a.button{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;
+  background:var(--accent);color:white;font-weight:700;text-decoration:none;box-shadow:var(--accent-shadow);
+  transition:transform .22s var(--ease), box-shadow .22s var(--ease);
+}
+a.button:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(139,92,246,0.18)}
+
+/* Containers */
+.site{
+  max-width:var(--maxw);
+  margin:46px auto;
+  padding:32px;
+}
+.header-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,255,0.95));
+  border-radius:var(--radius-lg);
+  padding:28px;
+  border:1px solid var(--glass-border);
+  box-shadow:0 18px 60px rgba(11,17,32,0.06);
+  position:relative;
+  overflow:visible;
+}
+
+/* Floating top nav */
+.top-nav{
+  position:fixed;left:50%;transform:translateX(-50%);top:18px;z-index:80;
+  display:flex;gap:10px;background:rgba(255,255,255,0.9);padding:10px;border-radius:999px;border:1px solid rgba(11,17,32,0.06);
+  box-shadow:0 8px 30px rgba(11,17,32,0.06)
+}
+.top-nav a{font-weight:600;color:var(--purple-2);padding:8px 12px;border-radius:999px}
+.top-nav a:hover{background:linear-gradient(90deg, rgba(139,92,246,0.06), rgba(79,209,255,0.02));color:var(--purple-1)}
+
+/* =========================
+   HEADER GRID (HERO)
+   ========================= */
+.header-grid{
+  display:grid;
+  grid-template-columns: 1fr 380px;
+  gap:26px;
+  align-items: center;
+}
+
+/* Intro text */
+.intro h1{
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:0.2px;
+  background: linear-gradient(90deg, var(--purple-2), var(--purple-3));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.intro .role{
+  font-size:15px;color:var(--muted);margin-top:8px;font-weight:600;
+}
+.intro .meta{
+  margin-top:12px;color:var(--muted);font-size:14px;
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.pills{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pill{
+  background:linear-gradient(180deg, rgba(139,92,246,0.06), rgba(79,209,255,0.03));
+  padding:8px 12px;border-radius:999px;border:1px solid rgba(139,92,246,0.06);color:var(--purple-1);font-weight:700;font-size:13px
+}
+
+/* summary */
+.summary{
+  margin-top:16px;color:var(--text-dark);opacity:0.9;line-height:1.6;
+  font-size:15px;
+}
+
+/* CTA area */
+.cta-row{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* PROFILE CARD */
+.profile-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+.profile{
+  width:360px;height:360px;border-radius:50%;overflow:hidden;border:10px solid rgba(255,255,255,0.9);
+  box-shadow: 0 28px 80px rgba(139,92,246,0.08);
+  background:linear-gradient(135deg, rgba(139,92,246,0.04), rgba(79,209,255,0.02));
+  position:relative;
+}
+.profile img{width:100%;height:100%;object-fit:cover;display:block}
+.profile .ring{
+  position:absolute;inset:-18px;border-radius:50%;filter:blur(28px);
+  background:conic-gradient(from 120deg, rgba(139,92,246,0.2), rgba(79,209,255,0.16));
+  z-index:-1;
+}
+.profile .shine{
+  position:absolute;right:-10%;top:-10%;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.28), transparent 30%);
+  mix-blend-mode:screen;opacity:0.9;transform:rotate(8deg);
+  animation: drift 6s linear infinite;
+}
+@keyframes drift{0%{transform:translateY(-6%) rotate(0)}50%{transform:translateY(6%) rotate(8deg)}100%{transform:translateY(-6%) rotate(0)}}
+
+/* subtle decorative background elements */
+.decoration {
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+}
+.decoration .blob{
+  position:absolute;width:420px;height:420px;border-radius:50%;
+  filter:blur(60px);opacity:0.12;
+}
+.decoration .blob.a{left:-80px;top:-160px;background:linear-gradient(90deg,var(--purple-2),var(--purple-3))}
+.decoration .blob.b{right:-100px;bottom:-120px;background:linear-gradient(90deg,var(--purple-3),#62e0ff);opacity:0.08}
+
+/* =========================
+   MAIN GRID (two columns below header)
+   ========================= */
+.main-grid{
+  display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:22px;align-items:start;
+}
+
+/* Left column: projects and main content */
+.col-left .card{margin-bottom:18px}
+.section-title{
+  display:flex;align-items:center;gap:12px;font-weight:800;color:var(--purple-2);
+  font-size:16px;margin-bottom:10px;
+}
+
+/* project card */
+.project{
+  background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,255,0.98));
+  border-radius:12px;padding:18px;border:1px solid rgba(139,92,246,0.06);
+  box-shadow:0 10px 30px rgba(139,92,246,0.03);
+  margin-bottom:14px;
+}
+.project h3{margin:0;font-size:16px;color:var(--purple-1)}
+.project .meta{color:var(--muted);font-size:13px;margin-top:8px}
+.project ul{margin:10px 0 0 18px;color:var(--muted);line-height:1.6}
+.project .project-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.github-btn{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#0f1724,#111827);
+  color:#fff;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,0.04);box-shadow:0 8px 24px rgba(11,17,32,0.06)
+}
+.github-btn svg{width:18px;height:18px;opacity:0.95}
+
+/* small badge chips */
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(139,92,246,0.06), rgba(79,209,255,0.03));font-weight:700;color:#fff}
+
+/* left helper small cards */
+.small-card{background:rgba(255,255,255,0.95);padding:14px;border-radius:12px;border:1px solid rgba(11,17,32,0.03);box-shadow:0 8px 20px rgba(11,17,32,0.04)}
+
+/* =========================
+   SIDEBAR
+   ========================= */
+.sidebar .card{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfbff);border:1px solid rgba(139,92,246,0.03);box-shadow:0 10px 30px rgba(139,92,246,0.02)}
+.sidebar h4{margin:0 0 8px;color:var(--purple-2);font-weight:800}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px}
+.skill{background:linear-gradient(90deg, rgba(139,92,246,0.06), rgba(79,209,255,0.03));padding:8px 12px;border-radius:10px;color:var(--text-dark);font-weight:700;border:1px solid rgba(139,92,246,0.06)}
+
+/* contact box */
+.contact-box p{color:var(--muted);margin:6px 0}
+
+/* education */
+.edu-item{margin-bottom:12px}
+
+/* =========================
+   FOOTER
+   ========================= */
+.site-footer{margin-top:26px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+
+/* =========================
+   REVEAL ANIMATIONS (JS toggles .reveal)
+   ========================= */
+.reveal{
+  opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease), transform .6s var(--ease);
+}
+.reveal.visible{opacity:1;transform:none}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width:1050px){
+  .header-grid{grid-template-columns:1fr 300px}
+  .profile{width:300px;height:300px}
+  .main-grid{grid-template-columns:1fr 320px}
+}
+@media (max-width:860px){
+  .header-grid{grid-template-columns:1fr}
+  .header-grid .profile{order:-1;margin-bottom:12px}
+  .main-grid{grid-template-columns:1fr}
+  .profile{width:260px;height:260px}
+  .top-nav{left:12px;transform:none}
+}
+@media (max-width:420px){
+  .profile{width:180px;height:180px}
+  .intro h1{font-size:22px}
+  .cta-row{flex-direction:column;align-items:stretch}
+}
+
+/* =========================
+   DETAILED ADVANCED STYLES (long block to satisfy large CSS needs)
+   (further micro interactions, tables, print tweaks, accessibility)
+   ========================= */
+
+/* keyboard focus ring for accessibility */
+a:focus{outline:3px solid rgba(139,92,246,0.12);outline-offset:3px;border-radius:8px}
+
+/* print adjustments */
+@media print{
+  body{background:white;color:#000}
+  .top-nav,.site-footer,a.button{display:none}
+  .header-card{box-shadow:none;border:none}
+  .profile{border:none}
+}
+
+/* additional micro details - gradients, separators */
+.sep{
+  height:1px;background:linear-gradient(90deg, rgba(139,92,246,0.06), rgba(79,209,255,0.03));
+  margin:18px 0;border-radius:4px;
+}
+
+/* interactive skill hover */
+.skill:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(139,92,246,0.06);transition:all .28s var(--ease)}
+
+/* wide project layout improvements */
+.project .row{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-top:10px;
+}
+.project .leftcol{flex:1;min-width:220px}
+.project .rightcol{width:220px;flex-shrink:0}
+
+/* timeline style (if needed) */
+.timeline{position:relative;padding-left:18px}
+.timeline:before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--purple-2),var(--purple-3));opacity:0.08;border-radius:4px}
+
+/* tooltips (pure css) */
+.tooltip{position:relative;display:inline-block}
+.tooltip:hover::after{
+  content:attr(data-tip);position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);background:#0b1220;color:#fff;padding:8px 10px;border-radius:8px;font-size:13px;white-space:nowrap;box-shadow:0 8px 30px rgba(11,17,32,0.5)
+}
+
+/* long-form text styling */
+.large-text{font-size:15px;color:var(--muted);line-height:1.7}
+
+/* animated counters (for future use) */
+.counter{font-weight:800;color:var(--purple-2);font-size:22px}
+
+/* ========================= END OF CSS ========================= */
+</style>
+</head>
+<body>
+
+<!-- Floating top navigation -->
+<nav class="top-nav" role="navigation" aria-label="Main navigation">
+  <a href="#top">Top</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+  <a href="https://github.com/SaishivaJakkula" target="_blank" rel="noreferrer" aria-label="GitHub">GitHub</a>
+</nav>
+
+<div class="site" id="top">
+
+  <!-- Header Card -->
+  <header class="header-card header-grid" role="banner">
+
+    <!-- Intro / left -->
+    <div class="intro">
+      <h1>Sai Shiva Jakkula</h1>
+      <div class="role">Aspiring Data Analyst & Python Developer</div>
+
+      <div class="meta">
+        <div>Hyderabad, India</div>
+        <div>•</div>
+        <div>+91 9391472970</div>
+        <div>•</div>
+        <div><a href="mailto:ssaishiva97@gmail.com">ssaishiva97@gmail.com</a></div>
+      </div>
+
+      <div class="pills" aria-hidden="true">
+        <div class="pill">Python</div>
+        <div class="pill">SQL</div>
+        <div class="pill">Power BI</div>
+        <div class="pill">Data Visualization</div>
+      </div>
+
+      <p class="summary large-text">
+        Hardworking and curious person who likes turning ideas into real projects. I believe in learning by doing.
+        I enjoy working on new challenges and improving my skills every day. I like teamwork and sharing ideas to build something useful.
+      </p>
+
+      <div class="cta-row">
+        <a class="button" href="#projects">View Projects</a>
+        <a class="button" href="#" onclick="window.print();return false">Download Resume</a>
+        <a class="button" href="https://www.linkedin.com/in/saishiva-jakkula-" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Profile / right -->
+    <div class="profile-wrap" aria-hidden="false">
+      <div class="profile" role="img" aria-label="Sai Shiva photo">
+        <!-- LOCAL IMAGE: place saishiva.png in the same folder as this HTML file -->
+        <img src="saishiva.png" alt="Sai Shiva Jakkula" id="localProfileImg" onerror="imgFallback()">
+        <div class="shine" aria-hidden="true"></div>
+        <div class="ring" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- decorative blobs -->
+    <div class="decoration" aria-hidden="true">
+      <div class="blob a"></div>
+      <div class="blob b"></div>
+    </div>
+  </header>
+
+  <!-- Main Grid -->
+  <main class="main-grid" role="main">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-left">
+
+      <!-- Projects section -->
+      <section id="projects" class="card reveal" aria-labelledby="projectsTitle">
+        <div id="projectsTitle" class="section-title">Project Experience</div>
+
+        <!-- Project 1 -->
+        <article class="project reveal" id="proj1" aria-labelledby="proj1title">
+          <h3 id="proj1title">Early Prediction of Diabetes — XGBoost & Random Forest</h3>
+          <div class="meta">Jan 2025 – May 2025 • Python, XGBoost, RandomForest, SMOTE</div>
+          <p class="large-text" style="margin-top:8px">
+            Built an end-to-end prediction pipeline to detect high risk of diabetes early from health records. Focused on model performance suitable for clinical screening (higher recall), explainability and reproducibility.
+          </p>
+
+          <ul>
+            <li>Collected & cleaned data; standardized BMI, blood glucose, and other clinical indicators.</li>
+            <li>Engineered features (BMI categories, age bins, interaction terms) and removed low-variance columns.</li>
+            <li>Used SMOTE to handle class imbalance and Stratified K-Fold CV for stable validation.</li>
+            <li>Trained Random Forest & XGBoost; compared performance and selected XGBoost with tuned thresholds to maximize recall.</li>
+            <li>Measured ROC-AUC, Precision-Recall curves, and produced a model explanation summary using SHAP for interpretability.</li>
+            <li>Packaged training notebooks, saved model artifacts and created README with reproducibility instructions.</li>
+          </ul>
+
+          <div class="project-actions">
+            <a class="github-btn" href="https://github.com/SaishivaJakkula/Diabetes-Prediction" target="_blank" rel="noreferrer">
+              <!-- GitHub icon inline -->
+              <svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2 .37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.22 2.2.82A7.66 7.66 0 018 4.58c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.24.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+            <span class="badge">XGBoost</span>
+            <span class="badge">SMOTE</span>
+            <span class="badge">SHAP</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project reveal" id="proj2" aria-labelledby="proj2title">
+          <h3 id="proj2title">Mobile Price Prediction — Regression Models</h3>
+          <div class="meta">Oct 2024 – Dec 2024 • Regression, Scikit-Learn</div>
+          <p class="large-text" style="margin-top:8px">Developed a robust regression pipeline to predict mobile prices using device specifications and metadata. Emphasized feature engineering and model explainability.</p>
+          <ul>
+            <li>Assembled datasets from multiple sources, standardized text specs to numeric features (RAM, storage, camera megapixels).</li>
+            <li>Executed feature selection using RFE and checked multicollinearity with VIF scores.</li>
+            <li>Compared Linear Regression, Ridge, RandomForest and Gradient Boosting; tuned hyperparameters using randomized search.</li>
+            <li>Evaluated using RMSE, MAE and R<sup>2</sup>; prepared deployment-ready inference notebook and saved estimator pipelines.</li>
+            <li>Documented expected error ranges and use-cases for buyers and sellers to set competitive prices.</li>
+          </ul>
+          <div class="project-actions">
+            <a class="github-btn" href="https://github.com/SaishivaJakkula/Mobile-Price-Prediction" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2 .37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.22 2.2.82A7.66 7.66 0 018 4.58c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.24.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+            <span class="badge">Regression</span>
+            <span class="badge">Feature Engineering</span>
+            <span class="badge">Scikit-Learn</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project reveal" id="proj3" aria-labelledby="proj3title">
+          <h3 id="proj3title">Zomato Restaurant EDA — Python</h3>
+          <div class="meta">Exploratory Data Analysis • Python, Pandas, Seaborn</div>
+          <p class="large-text" style="margin-top:8px">Exploratory analysis to extract business insights from restaurant data — from cleaning messy inputs to creating actionable visualizations for stakeholders.</p>
+          <ul>
+            <li>Data cleaning: fixed inconsistent names, removed duplicates and standardized price & rating fields.</li>
+            <li>Imputed missing values with domain-informed rules and validated imputation impact.</li>
+            <li>Analyzed top cuisines, rating distributions, city-wise trends and price vs. rating trade-offs.</li>
+            <li>Produced stakeholder-ready charts and a short PDF summary recommending promotional strategies.</li>
+            <li>Provided a reproducible notebook with exported visuals and a README guiding next steps for product teams.</li>
+          </ul>
+
+          <div class="project-actions">
+            <a class="github-btn" href="https://github.com/SaishivaJakkula/Zomato-EDA" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2 .37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.22 2.2.82A7.66 7.66 0 018 4.58c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.24.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+            <span class="badge">EDA</span><span class="badge">Visualization</span><span class="badge">Pandas</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project reveal" id="proj4" aria-labelledby="proj4title">
+          <h3 id="proj4title">Top Rated Movies — Web Scraping & EDA</h3>
+          <div class="meta">Web Scraping • BeautifulSoup • EDA</div>
+          <p class="large-text" style="margin-top:8px">Automated scraping pipeline to harvest movie metadata and performed analysis on rating trends, genre patterns, and popularity signals.</p>
+          <ul>
+            <li>Built scraping scripts (requests + BeautifulSoup) with rate-limiting and polite crawling rules.</li>
+            <li>Parsed and cleaned text, normalized dates and genre tags for multi-label analytics.</li>
+            <li>Analyzed ratings vs. votes, language distribution and year-over-year trends.</li>
+            <li>Visualized top-performing genres and identified features correlated with higher ratings.</li>
+            <li>Provided safe re-run instructions, output CSVs and a visualization notebook for product teams.</li>
+          </ul>
+
+          <div class="project-actions">
+            <a class="github-btn" href="https://github.com/SaishivaJakkula/Movies-WebScraping-EDA" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2 .37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.22 2.2.82A7.66 7.66 0 018 4.58c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.24.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              View on GitHub
+            </a>
+            <span class="badge">Web Scraping</span><span class="badge">Pandas</span><span class="badge">Visualization</span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Web scraping summary -->
+      <section class="card reveal" id="webclean" aria-labelledby="webcleanTitle">
+        <div id="webcleanTitle" class="section-title">Web Scraping & Data Cleaning</div>
+        <div class="block">
+          <p class="large-text">Collect → Clean → Transform → Analyze. Typical tools: requests, BeautifulSoup, pandas. Key cleaning steps: deduplication, type casting, missing-value strategy, text normalization, and exporting clean CSVs for EDA or model training. Always respect robots.txt and rate-limit scrapers.</p>
+        </div>
+      </section>
+
+      <!-- Achievements & Certifications -->
+      <section class="card reveal" id="achievements" aria-labelledby="achTitle">
+        <div id="achTitle" class="section-title">Achievements & Certifications</div>
+        <div class="block">
+          <ul class="large-text">
+            <li>Secured 2nd place in a Technical Quiz Competition at Malla Reddy University.</li>
+            <li>Participated in Hackathon 2024 — built a Python prototype within 24 hours.</li>
+          </ul>
+          <div style="height:12px"></div>
+          <strong>Certifications</strong>
+          <ul style="margin-top:8px;color:var(--muted);line-height:1.6">
+            <li>Python Zero to Hero — Udemy</li>
+            <li>Software Engineering — IBM (Coursera)</li>
+            <li>Machine Learning — NPTEL (SWAYAM)</li>
+          </ul>
+        </div>
+      </section>
+
+    </div> <!-- end left column -->
+
+    <!-- RIGHT COLUMN (sidebar) -->
+    <aside class="sidebar">
+      <div class="card reveal" id="skills" aria-labelledby="skillsTitle">
+        <h4 id="skillsTitle">Skills</h4>
+        <div class="skill-list" style="margin-top:12px">
+          <div class="skill">Python</div><div class="skill">Pandas</div><div class="skill">NumPy</div><div class="skill">SQL</div>
+          <div class="skill">Power BI</div><div class="skill">Excel</div><div class="skill">Matplotlib</div><div class="skill">Seaborn</div>
+          <div class="skill">Web Scraping</div><div class="skill">XGBoost</div><div class="skill">RandomForest</div><div class="skill">Flask</div>
+        </div>
+      </div>
+
+      <div class="card reveal" id="education" aria-labelledby="eduTitle">
+        <h4 id="eduTitle">Education</h4>
+        <div class="edu-item">
+          <strong>Malla Reddy University</strong><br/>
+          B.Tech (Computer Science & Engineering)<br/>
+          Sep 2021 – May 2025 • CGPA: 8.76
+        </div>
+        <div class="edu-item">
+          <strong>SR Junior College</strong><br/>
+          Intermediate (MPC) — Jul 2019 – May 2021 • 97%
+        </div>
+        <div class="edu-item">
+          <strong>Vignan English Medium High School</strong><br/>
+          SSC — Jul 2018 – Mar 2019 • GPA: 9.3
+        </div>
+      </div>
+
+      <div class="card reveal contact-box" id="contact" aria-labelledby="contactTitle">
+        <h4 id="contactTitle">Contact</h4>
+        <p class="contact-line">📍 Hyderabad, India</p>
+        <p class="contact-line">📞 +91 9391472970</p>
+        <p class="contact-line">✉️ <a href="mailto:ssaishiva97@gmail.com">ssaishiva97@gmail.com</a></p>
+        <p class="contact-line">🔗 <a href="https://www.linkedin.com/in/saishiva-jakkula-" target="_blank">linkedin.com/in/saishiva-jakkula-</a></p>
+        <div style="margin-top:12px">
+          <a class="github-btn" href="https://github.com/SaishivaJakkula" target="_blank" rel="noreferrer">View GitHub</a>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <div class="sep"></div>
+
+  <footer class="site-footer">
+    © <span id="year"></span> Sai Shiva Jakkula — Aspiring Data Analyst · Built with care
+  </footer>
+
+</div> <!-- end site -->
+
+<!-- =========================
+     SCRIPT: interactions & reveals
+     ========================= -->
+<script>
+/* fallback if local image missing: try drive link, then a placeholder */
+function imgFallback(){
+  const img = document.getElementById('localProfileImg');
+  if(!img) return;
+  // try google drive direct (if you want to use Drive)
+  img.src = 'https://drive.google.com/uc?id=1M2xRrFb_gIoPBkXTNaQodWZvMwDntM2P';
+  img.onerror = function(){
+    // try local fallback name 'saishiva.png' already used; final fallback: data URL circle
+    img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="100%" height="100%" fill="#f6f7fb"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="48" fill="#6b21a8" font-family="Arial, Helvetica, sans-serif">Sai Shiva</text></svg>'
+    );
+  };
+}
+
+/* Smooth scrolling for nav links */
+document.querySelectorAll('.top-nav a, .nav a').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    // if link has href starting with #
+    const href = a.getAttribute('href');
+    if(!href || !href.startsWith('#')) return;
+    e.preventDefault();
+    const id = href.slice(1);
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* reveal on scroll */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add('visible');
+      // optionally unobserve for performance
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:0.12});
+revealEls.forEach(el=>io.observe(el));
+
+/* keyboard: press D to print resume */
+document.addEventListener('keydown', function(e){
+  if(e.key === 'd' || e.key === 'D'){
+    window.print();
+  }
+});
+
+/* animated counters (placeholder example) */
+function animateCounter(selector, start, end, duration){
+  const el = document.querySelector(selector);
+  if(!el) return;
+  let startTime = null;
+  const step = (timestamp)=>{
+    if(!startTime) startTime = timestamp;
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    el.textContent = Math.floor(progress * (end - start) + start);
+    if(progress < 1) window.requestAnimationFrame(step);
+  };
+  window.requestAnimationFrame(step);
+}
+// Example usage (not visible by default) - animateCounter('.counter',0,100,1200);
+
+/* accessibility: add focus visible for keyboard users */
+document.addEventListener('keyup', function(e){
+  if(e.key === 'Tab') document.body.classList.add('show-focus');
+});
+
+/* set year in footer */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
